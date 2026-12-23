@@ -270,3 +270,4 @@ Append-only. Thresholds, margins, the seed and the CI procedure cannot be amende
 | Date | Amendment | Reason |
 |---|---|---|
 | 2026-12-23 | Defined (128.15). | Initial. |
+| 2026-12-24 | The three closings (seed, §5; M5 round cap, §4.3; price table location, §3) are now also in the protocol's own amendment log, §13 (128.37). | So both documents say the same thing before G0. Nothing here changes. |

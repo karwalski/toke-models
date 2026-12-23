@@ -759,6 +759,7 @@ Append-only. Thresholds and margins cannot be amended.
 | Date | Amendment | Reason |
 |---|---|---|
 | 2026-09-19 | Pre-registered. | Initial. |
+| 2026-12-24 | Clarification, before G0 (128.37). Three points this protocol left open are closed by `docs/lane-scorecard.md` (128.15). (1) §5.4: the bootstrap seed is 128. (2) §6.5, §8.1: M5 at G4 is the one-shot cost, repair-round cap 0. The cost of the loop, cap 3, is `M5_loop` and belongs to G5. (3) §6.5: the "dated price table stored beside the scorecard" is committed in toke-eval beside the run's cost report, and every row carries its sha256 (`price_table_sha`) and date. | The protocol and the scorecard have to agree before Lane A is scored. No threshold, margin, metric or pass definition changes. |
 
 ---
 
