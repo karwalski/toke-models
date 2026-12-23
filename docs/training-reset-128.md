@@ -358,7 +358,9 @@ BENCH-128 is frozen as `toke-eval/benchmark/bench128/` containing:
   `base` (family), `n_cases`, `prompt_sha256`, `tests_sha256`, and for S2 the source
   `record_sha256` and `min_sha256` carried over from the corpus manifest;
 - `prompts.jsonl` — the exact prompt text presented to every lane;
-- header fields: `protocol_sha256` (of this file), `tkc_bin_sha` + `tkc_version` from
+- header fields: `protocol_sha256` (the `protocol_sha` of this file as
+  `scripts/protocol_sha.py` computes it: sha256 with the value of every derived-fact span
+  removed, so a count sync does not move it), `tkc_bin_sha` + `tkc_version` from
   `tkc_pin.py`, `card_sha` and `catalogue_sha` of syntax card v2, the corpus freeze tag, the
   tokenizer manifest SHAs (`pre131` and, once it exists, `v04`), and `bench_sha256` over the
   sorted task list.
@@ -632,6 +634,9 @@ energy (method) · M6 solved@0..3 · M7 with/without · M8 (min_bytes p50/p99, l
 floor verdict (CLEARS / CORRECT-BUT-COSTLY / CHEAP-BUT-NOT-BETTER / BELOW / STOPPED) ·
 per-task CSV path`
 
+`protocol_sha` is the value §5.2 defines, printed by `scripts/protocol_sha.py`; a plain
+sha256 of this file is not it.
+
 A run without a complete row is not a result. Per TEMSpec §5.3, the raw per-task CSV is
 published for every run so any aggregation can be independently recomputed. Each run also
 files a gate card on `toke-eval/gate_card_template.md`.
@@ -760,6 +765,7 @@ Append-only. Thresholds and margins cannot be amended.
 |---|---|---|
 | 2026-09-19 | Pre-registered. | Initial. |
 | 2026-12-24 | Clarification, before G0 (128.37). Three points this protocol left open are closed by `docs/lane-scorecard.md` (128.15). (1) §5.4: the bootstrap seed is 128. (2) §6.5, §8.1: M5 at G4 is the one-shot cost, repair-round cap 0. The cost of the loop, cap 3, is `M5_loop` and belongs to G5. (3) §6.5: the "dated price table stored beside the scorecard" is committed in toke-eval beside the run's cost report, and every row carries its sha256 (`price_table_sha`) and date. | The protocol and the scorecard have to agree before Lane A is scored. No threshold, margin, metric or pass definition changes. |
+| 2026-12-24 | Clarification, before G0 (128.38). `protocol_sha` (§5.2, §8.2) is the sha256 of this file with derived-fact values removed, computed by `scripts/protocol_sha.py`. An entry in this log does move it, on purpose. | `verify_project_facts.py --sync` rewrites the counts in §3.2 whenever toke gains a test, so rows scored either side of a sync would have looked like two protocols. No sha had been recorded in a row or manifest. |
 
 ---
 

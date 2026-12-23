@@ -1,9 +1,9 @@
 # Epic 128 — The lane scorecard
 
 **Story:** 128.15 · **Status:** DEFINED, no rows · **Date:** 2026-12-23
-**Protocol:** `docs/training-reset-128.md` (128.1, pre-registered 2026-09-19), file
-`sha256 daecc3f7cd3682b00fa47e11bf4ce8909ca396d4e67d78055e572368464eb7b6` at toke-model
-`d881087`
+**Protocol:** `docs/training-reset-128.md` (128.1, pre-registered 2026-09-19), 
+`protocol_sha 22dabcf7975a09179f236d1588fc0a004d3ce8d625c9a39536bb763450b583f2`
+(`python3 scripts/protocol_sha.py --check` compares the two)
 **Cost harness:** `toke-eval/scripts/cost_of_pass.py`, methodology
 `toke-eval/docs/cost-of-pass.md` (131.55)
 **Decides from it:** the 128.9 ADR (on hold, 140.1)
@@ -62,7 +62,7 @@ Every row carries all of these. A row missing one is not a result (§8).
 | `lane` | A–E or `pipeline` | §2 |
 | `gate` | G0–G6 | §6 |
 | `date` | date the run finished, `YYYY-MM-DD` | runner |
-| `protocol_sha` | sha256 of `docs/training-reset-128.md` | the file |
+| `protocol_sha` | sha256 of `docs/training-reset-128.md` with derived-fact values removed (protocol §5.2), so a count sync does not move it | `python3 scripts/protocol_sha.py --check` |
 | `scorecard_sha` | sha256 of this file as of the run | the file |
 | `bench_sha` | `bench_sha256` of the frozen BENCH-128 | `toke-eval/benchmark/bench128/manifest.json` |
 | `tkc_bin_sha`, `tkc_version` | the pinned compiler | `tkc_pin.py` |
@@ -271,3 +271,4 @@ Append-only. Thresholds, margins, the seed and the CI procedure cannot be amende
 |---|---|---|
 | 2026-12-23 | Defined (128.15). | Initial. |
 | 2026-12-24 | The three closings (seed, §5; M5 round cap, §4.3; price table location, §3) are now also in the protocol's own amendment log, §13 (128.37). | So both documents say the same thing before G0. Nothing here changes. |
+| 2026-12-24 | `protocol_sha` (§3) is computed by `scripts/protocol_sha.py`, which ignores derived-fact values, and the header states that sha instead of a plain file hash (128.38). | A count sync in the protocol moved the plain hash with no change to any rule. |
