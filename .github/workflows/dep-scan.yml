@@ -9,4 +9,33 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pip-audit
-      - run: pip-audit --require-hashes=false -r requirements.txt || pip-audit pyproject.toml
+      # Every dependency of this project is in an optional extra, which
+      # `pip-audit <project>` does not read. Each extra is resolved and scanned
+      # on its own: they are installed on different machines (128.40).
+      - name: Write one requirements file per extra
+        run: |
+          python - <<'EOF'
+          import os, tomllib
+          with open("pyproject.toml", "rb") as f:
+              project = tomllib.load(f)["project"]
+          sets = {"base": project.get("dependencies", []), **project["optional-dependencies"]}
+          for name, deps in sets.items():
+              if deps:
+                  path = os.path.join(os.environ["RUNNER_TEMP"], f"extra-{name}.txt")
+                  with open(path, "w") as f:
+                      f.write("\n".join(deps) + "\n")
+                  print(path, deps)
+          EOF
+      - name: Scan the extras
+        run: |
+          status=0
+          for f in "$RUNNER_TEMP"/extra-*.txt; do
+            echo "== $f"
+            pip-audit --progress-spinner off -r "$f" || status=1
+          done
+          exit "$status"
+      # Known findings: gradio 4 and the pillow it holds back (128.41). Reported
+      # on every run; delete continue-on-error when 128.41 is done.
+      - name: Scan the Hugging Face Space
+        continue-on-error: true
+        run: pip-audit --progress-spinner off -r huggingface/spaces/requirements.txt
