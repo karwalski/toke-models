@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 dist/
+*.egg-info/
 
 # Model weights — never commit
 models/
