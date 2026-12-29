@@ -28,3 +28,21 @@ jobs:
 
       - name: Test
         run: python -m pytest tests/ -v
+
+  # The Space's page with a stub model (128.41). Its gradio is not in the dev
+  # extra, so the job above skips this test.
+  space:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install the Space's gradio
+        run: pip install pytest "$(grep '^gradio' huggingface/spaces/requirements.txt)"
+
+      - name: Test the page
+        run: python -m pytest tests/test_space_app.py -v

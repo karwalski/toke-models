@@ -63,6 +63,7 @@ python_version = "3.11"
 module = [
     "datasets.*",
     "gradio.*",
+    "gradio_client.*",
     "mlx.*",
     "mlx_lm.*",
     "peft.*",

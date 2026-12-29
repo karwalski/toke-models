@@ -34,8 +34,10 @@ jobs:
             pip-audit --progress-spinner off -r "$f" || status=1
           done
           exit "$status"
-      # Known findings: gradio 4 and the pillow it holds back (128.41). Reported
-      # on every run; delete continue-on-error when 128.41 is done.
+      # CVE-2026-137940 (pillow 13.0.0, no fixed release on 2026-12-30): a crash in
+      # ImageMath's integer divide. Neither the Space nor gradio 6.34 uses
+      # ImageMath. Delete the exception when a fixed pillow is out (128.41).
       - name: Scan the Hugging Face Space
-        continue-on-error: true
-        run: pip-audit --progress-spinner off -r huggingface/spaces/requirements.txt
+        run: >-
+          pip-audit --progress-spinner off --ignore-vuln CVE-2026-137940
+          -r huggingface/spaces/requirements.txt

@@ -28,7 +28,7 @@ def _load_model() -> tuple[Any, Any]:
         _tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
         _model = AutoModelForCausalLM.from_pretrained(
             MODEL_ID,
-            torch_dtype=torch.float16,
+            dtype=torch.float16,
             device_map="auto",
             trust_remote_code=True,
         )
@@ -127,10 +127,7 @@ EXAMPLES = [
 # Gradio UI
 # ---------------------------------------------------------------------------
 
-with gr.Blocks(
-    title="Toke Code Generator",
-    theme=gr.themes.Monochrome(),
-) as demo:
+with gr.Blocks(title="Toke Code Generator") as demo:
     gr.Markdown(
         "# Toke Code Generator\n"
         "Generate **toke** source code from a natural language description.  \n"
@@ -196,4 +193,4 @@ with gr.Blocks(
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(theme=gr.themes.Monochrome())   # gradio 6 takes the theme here
