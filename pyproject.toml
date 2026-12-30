@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=68"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "toke-model"
@@ -29,11 +29,19 @@ dev = [
     # ruff's DEFAULT rule set grows between minors, so an unpinned `ruff>=0.4` makes the
     # CI lint step pass or fail by calendar date rather than by the code.
     "ruff>=0.16,<0.17",
-    "mypy>=1.8",
+    # Pinned to one minor for the same reason (128.40): mypy 2.5 reports four
+    # no-any-return errors in unchanged code that 1.19 to 2.4 accept.
+    "mypy>=2.4,<2.5",
     # Typed dep that the checked sources import (tokenizer/eval.py, tests): mypy must see
     # the same numpy types in CI as locally, not degrade them to Any (130.24, as 130.19).
     "numpy",
 ]
+
+# The directories that are Python packages. The others hold scripts, configs and
+# docs; without a list setuptools refuses the tree ("Multiple top-level packages
+# discovered in a flat-layout") and `pip install -e ".[dev]"` fails (128.40).
+[tool.setuptools]
+packages = ["model", "tokenizer", "train"]
 
 [tool.ruff]
 line-length = 100
@@ -55,6 +63,7 @@ python_version = "3.11"
 module = [
     "datasets.*",
     "gradio.*",
+    "gradio_client.*",
     "mlx.*",
     "mlx_lm.*",
     "peft.*",

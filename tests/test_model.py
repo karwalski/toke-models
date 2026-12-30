@@ -3,10 +3,17 @@
 from __future__ import annotations
 
 import sys
+from importlib.util import find_spec
 from pathlib import Path
+
+import pytest
 
 # Import this checkout's model package, whichever clone or worktree runs the test.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+if find_spec("mlx") is None and find_spec("torch") is None:
+    # Neither is in the `dev` extra that CI installs (128.40).
+    pytest.skip("needs mlx or torch (the `mlx` or `cuda` extra)", allow_module_level=True)
 
 from model.model import _BACKEND, TokeModel, TokeModelConfig, count_parameters
 
